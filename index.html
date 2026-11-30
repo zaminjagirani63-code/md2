@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAMIN V2 MD - WhatsApp Bot</title>
+<meta name="description" content="ZAMIN V2 MD WhatsApp bot. Apna number link karo aur bot chalu karo.">
+<meta property="og:title" content="ZAMIN V2 MD - WhatsApp Bot">
+<meta property="og:image" content="/logo.jpg">
+<link rel="icon" href="/logo.jpg">
+<style>
+  :root { color-scheme: dark; --red:#ff2d2d; --bg:#08080a; --card:#121217; --line:#25252e; --mut:#9a9aa6; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:#f2f2f5; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; min-height:100vh; }
+  body::before { content:""; position:fixed; inset:0; background:radial-gradient(600px 300px at 50% -50px, rgba(255,45,45,.18), transparent); pointer-events:none; }
+  header { position:relative; display:flex; align-items:center; justify-content:space-between; padding:14px 20px; max-width:960px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:1px; }
+  .brand img { width:36px; height:36px; border-radius:50%; object-fit:cover; object-position:top; border:1px solid var(--red); }
+  .brand b { color:var(--red); }
+  nav a { color:var(--mut); text-decoration:none; font-size:14px; margin-left:16px; }
+  nav a:hover { color:#fff; }
+  main { position:relative; max-width:960px; margin:0 auto; padding:16px 20px 40px; display:grid; gap:24px; grid-template-columns:1fr; }
+  @media (min-width:800px){ main { grid-template-columns:1fr 1fr; align-items:start; padding-top:32px; } }
+  .hero img { width:100%; max-width:340px; display:block; margin:0 auto; border-radius:20px; border:1px solid var(--line); }
+  .hero h1 { font-size:28px; margin:18px 0 6px; text-align:center; }
+  .hero h1 span { color:var(--red); }
+  .hero p { color:var(--mut); text-align:center; font-size:15px; line-height:1.6; }
+  .links { display:flex; gap:10px; margin-top:16px; justify-content:center; flex-wrap:wrap; }
+  .links a { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:10px; text-decoration:none; font-size:14px; font-weight:600; color:#fff; border:1px solid var(--line); background:var(--card); }
+  .links a.tg { border-color:#229ed9; }
+  .links a.yt { border-color:var(--red); }
+  .links a:hover { background:#1b1b22; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; }
+  .card h2 { font-size:19px; margin-bottom:6px; }
+  .card p { color:var(--mut); font-size:14px; line-height:1.6; margin-bottom:14px; }
+  label { font-size:13px; color:var(--mut); display:block; margin-bottom:6px; }
+  input { width:100%; padding:14px; border-radius:10px; border:1px solid #33333d; background:#08080a; color:#fff; font-size:16px; }
+  input:focus { outline:2px solid var(--red); outline-offset:1px; }
+  .btn { width:100%; margin-top:12px; padding:14px; border:0; border-radius:10px; background:var(--red); color:#fff; font-size:16px; font-weight:700; cursor:pointer; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .code { font-family:ui-monospace,Menlo,monospace; font-size:34px; letter-spacing:5px; text-align:center; padding:18px; background:#08080a; border:1px dashed var(--red); border-radius:12px; margin:10px 0 14px; user-select:all; }
+  .err { color:#ff7070; font-size:13px; margin-top:10px; min-height:18px; }
+  ol { color:var(--mut); font-size:14px; line-height:1.9; padding-left:20px; }
+  .ok { color:#4ade80; font-size:20px; font-weight:700; margin-bottom:8px; }
+  .hide { display:none; }
+  .feat { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:18px; }
+  .feat div { background:#0d0d11; border:1px solid var(--line); border-radius:10px; padding:10px; font-size:13px; color:#ccc; text-align:center; }
+  footer { position:relative; text-align:center; color:#666; font-size:12px; padding:0 20px 28px; max-width:600px; margin:0 auto; line-height:1.6; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="/logo.jpg" alt="ZAMIN logo"><span>ZAMIN <b>V2 MD</b></span></div>
+  <nav><a id="nTg" href="#" target="_blank" rel="noopener">Telegram</a><a id="nYt" href="#" target="_blank" rel="noopener">YouTube</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <img src="/logo.jpg" alt="ZAMIN legend logo">
+    <h1>ZAMIN <span>V2 MD</span> BOT</h1>
+    <p>Apna WhatsApp bot 1 minute me chalu karo. Auto react, group welcome, video download aur bohot kuch.</p>
+    <div class="links">
+      <a class="tg" id="bTg" href="#" target="_blank" rel="noopener">Telegram channel</a>
+      <a class="yt" id="bYt" href="#" target="_blank" rel="noopener">YouTube channel</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div id="step1">
+      <h2>Bot connect karo</h2>
+      <p>Apna WhatsApp number daalo (country code ke sath, bina +).</p>
+      <label for="num">WhatsApp number</label>
+      <input id="num" type="tel" inputmode="numeric" placeholder="923001234567" autocomplete="off">
+      <button class="btn" id="go">Pairing code lo</button>
+      <div class="err" id="err" role="alert"></div>
+      <div class="feat">
+        <div>Auto react</div><div>Group welcome</div>
+        <div>Video / song download</div><div>Anti-link, tagall, kick</div>
+      </div>
+    </div>
+
+    <div id="step2" class="hide">
+      <h2>Ye code WhatsApp me daalo</h2>
+      <div class="code" id="code"></div>
+      <button class="btn" id="copy" style="margin:0 0 14px;background:#1b1b22;border:1px solid var(--red)">Code copy karo</button>
+      <ol>
+        <li>WhatsApp kholo</li>
+        <li>Linked devices par jao</li>
+        <li>Link with phone number chuno</li>
+        <li>Upar wala code likho</li>
+      </ol>
+      <p style="margin-top:14px">Link hone ka intezar ho raha hai...</p>
+    </div>
+
+    <div id="step3" class="hide">
+      <div class="ok">Bot connect ho gaya!</div>
+      <p>Apni WhatsApp chat me likho <b>.menu</b> aur sari commands dekho.</p>
+      <div class="links" style="justify-content:flex-start">
+        <a class="tg" href="#" id="bTg2" target="_blank" rel="noopener">Telegram join karo</a>
+        <a class="yt" href="#" id="bYt2" target="_blank" rel="noopener">YouTube subscribe</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Apna number link karne se bot aapke account par chalta hai. Aap kabhi bhi WhatsApp > Linked devices se logout kar sakte ho.
+  <br>ZAMIN V2 MD. Sab haqooq mehfooz.
+</footer>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+var timer;
+fetch('/api/links').then(function(r){ return r.json(); }).then(function(l){
+  ['nTg','bTg','bTg2'].forEach(function(i){ $(i).href = l.telegram; });
+  ['nYt','bYt','bYt2'].forEach(function(i){ $(i).href = l.youtube; });
+}).catch(function(){});
+
+function show(id){ ['step1','step2','step3'].forEach(function(s){ $(s).className = s===id ? '' : 'hide'; }); }
+$('num').addEventListener('input', function(){ $('err').textContent = ''; });
+$('num').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('go').click(); });
+
+$('copy').onclick = function(){
+  var t = $('code').textContent.replace(/-/g, '');
+  var done = function(){ $('copy').textContent = 'Copy ho gaya!'; setTimeout(function(){ $('copy').textContent = 'Code copy karo'; }, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done).catch(function(){ $('copy').textContent = 'Code par tap karke copy karo'; });
+  } else {
+    var r = document.createRange(); r.selectNode($('code')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { document.execCommand('copy'); done(); } catch (e) { $('copy').textContent = 'Code par tap karke copy karo'; }
+  }
+};
+
+$('go').onclick = function(){
+  var n = $('num').value.replace(/\D/g, '');
+  if (n.length < 10 || n.length > 15) { $('err').textContent = 'Sahi number daalo, misal 923001234567'; return; }
+  $('go').disabled = true; $('go').textContent = 'Code ban raha hai...';
+  fetch('/api/pair', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ number:n }) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      $('go').disabled = false; $('go').textContent = 'Pairing code lo';
+      if (d.error) { $('err').textContent = d.error; return; }
+      if (d.connected) { show('step3'); return; }
+      $('code').textContent = d.code;
+      show('step2');
+      clearInterval(timer);
+      timer = setInterval(function(){
+        fetch('/api/status?number=' + n).then(function(r){ return r.json(); }).then(function(s){
+          if (s.connected) { clearInterval(timer); show('step3'); }
+          else if (!s.exists) { clearInterval(timer); show('step1'); $('err').textContent = 'Code expire ho gaya. Dobara try karo.'; }
+        });
+      }, 3000);
+    })
+    .catch(function(){ $('go').disabled = false; $('go').textContent = 'Pairing code lo'; $('err').textContent = 'Server se connect nahi hua.'; });
+};
+</script>
+</body>
+</html>
