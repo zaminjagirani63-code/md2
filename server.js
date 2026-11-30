@@ -70,7 +70,8 @@ const server = http.createServer(async (req, res) => {
   res.end('Not found');
 });
 
-server.listen(process.env.PORT || 3000, () => {
-  console.log(`${config.botName} web server chal raha hai`);
+const PORT = Number(process.env.PORT) || 3000;
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`${config.botName} web server chal raha hai, PORT = ${PORT}`);
   manager.restoreAll();
 });
